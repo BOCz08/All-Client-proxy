@@ -18,7 +18,7 @@ proxy-providers:
     proxy: 直连    
  
   E-IX:
-    url: "https://api.usfoo.com/api/v1/message?token=8ba75aa54dc92fe553f717d098968b52"
+    url: ""
     type: http
     interval: 86400
     health-check:
