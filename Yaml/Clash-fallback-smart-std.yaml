@@ -87,14 +87,16 @@ default: &default
   type: select
   proxies:
     - 直连
-    - 所有-智选
     - 所有-手选
-    - 香港-智选
+    - 所有-智选
     - 香港-故转
+    - 香港-智选
     - 台湾-故转
     - 日本-故转
     - 新加坡-故转
+    - 韩国-故转
     - 美国-故转
+    - 英国-故转
     - 其他-故转
     - 拒绝
 
@@ -105,13 +107,22 @@ proxy-groups:
   - {name: AI, <<: *default}
   - {name: Meta AI, <<: *default}
   - {name: Perplexity, <<: *default}
-  - {name: Stream Media, <<: *default}
   - {name: GitHub, <<: *default}
   - {name: Reddit, <<: *default}  
-  - {name: Nvidia, <<: *default}
+  - {name: Telegram, <<: *default}
+  - {name: Twitter(X), <<: *default}
+  - {name: WhatsApp, <<: *default}
+  - {name: Facebook, <<: *default}
+  - {name: YouTube, <<: *default}
+  - {name: Emby, <<: *default}
+  - {name: Iptv, <<: *default}
+  - {name: Stream Media, <<: *default}
   - {name: Apple, <<: *default}
   - {name: Microsoft, <<: *default}
-  - {name: Games, <<: *default}
+  - {name: Google, <<: *default}
+  - {name: Nvidia, <<: *default}
+  - {name: Steam, <<: *default}
+  - {name: Game, <<: *default}
   - {name: Crypto, <<: *default}
   - {name: Test, <<: *default}
   - {name: Block, <<: *default}
@@ -159,7 +170,7 @@ proxy-groups:
   - name: 香港-智选
     type: smart
     include-all: true
-    policy-priority: ".*West.*:0.8"
+    policy-priority: ".*West.*:0.8;.*E-IX.*:1.2"
     uselightgbm: true
     collectdata: true
     health-check: 
@@ -187,7 +198,7 @@ proxy-groups:
   - name: 台湾-智选
     type: smart
     include-all: true
-    policy-priority: ".*Bitz.*:0.8"
+    policy-priority: ".*Dog.*:0.8;.*West.*:1.2"
     uselightgbm: true
     collectdata: true
     health-check: 
@@ -215,7 +226,7 @@ proxy-groups:
   - name: 日本-智选
     type: smart
     include-all: true
-    policy-priority: ".*West.*:0.8"
+    policy-priority: ".*Dog.*:0.8;.*E-IX.*:1.2"
     uselightgbm: true
     collectdata: true
     health-check: 
@@ -243,7 +254,7 @@ proxy-groups:
   - name: 新加坡-智选
     type: smart
     include-all: true
-    policy-priority: ".*Bitz.*:0.8"
+    policy-priority: ".*West.*:0.8;.*E-IX.*:1.2"
     uselightgbm: true
     collectdata: true
     health-check: 
@@ -254,6 +265,28 @@ proxy-groups:
     strategy: sticky-sessions
     interval: 180
     filter: "(?=.*(广新|新加坡|SG|坡|狮城|🇸🇬|Singapore)).*$"
+     
+  # 韩国组
+  
+  - name: 韩国-故转
+    type: fallback
+    interval: 300
+    lazy: false
+    proxies:
+      - 韩国-手选
+      - 韩国-智选
+  - name: 韩国-手选
+    type: select
+    include-all: true
+    filter: "(?=.*(广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea)).*$"
+  - name: 韩国-智选
+    type: smart
+    include-all: true
+    policy-priority: ".*West.*:0.8;.*E-IX.*:1.2"
+    uselightgbm: true
+    collectdata: true
+    interval: 300
+    filter: "(?=.*(广韩|韩国|韓國|KR|首尔|春川|🇰🇷|Korea)).*$"
 
   # 美国组
 
@@ -271,7 +304,7 @@ proxy-groups:
   - name: 美国-智选
     type: smart
     include-all: true
-    policy-priority: ".*West.*:0.8"
+    policy-priority: ".*West.*:0.8;.*E-IX.*:1.2"
     uselightgbm: true
     collectdata: true
     health-check: 
@@ -283,6 +316,27 @@ proxy-groups:
     interval: 180
     filter: "(?=.*(广美|US|美国|纽约|波特兰|达拉斯|俄勒|凤凰城|费利蒙|洛杉|圣何塞|圣克拉|西雅|芝加|🇺🇸|United States)).*$"
 
+# 英国组
+
+  - name: 英国-故转
+    type: fallback
+    interval: 300
+    lazy: false
+    proxies:
+      - 英国-手选
+      - 英国-智选
+  - name: 英国-手选
+    type: select
+    include-all: true
+    filter: "(?=.*(英国|英|伦敦|UK|United Kingdom|🇬🇧|London)).*$"
+  - name: 英国-智选
+    type: smart
+    include-all: true
+    policy-priority: ".*West.*:0.8;.*Dog.*:1.2"
+    uselightgbm: true
+    collectdata: true
+    interval: 300
+    filter: "(?=.*(英国|英|伦敦|UK|United Kingdom|🇬🇧|London)).*$"
 
   # 其他组
   
@@ -301,7 +355,7 @@ proxy-groups:
   - name: 其他-智选
     type: smart
     include-all: true
-    policy-priority: ".*West.*:0.8"
+    policy-priority: ".*West.*:0.8;.*Dog.*:1.2"
     uselightgbm: true
     collectdata: true
     health-check: 
@@ -320,7 +374,6 @@ rules:
 
   - RULE-SET,TEST / Domain,Test
   - RULE-SET,Block / Domain,Block  
-  - RULE-SET,GitHub / Domain,GitHub    
   - RULE-SET,ChatGPT / Domain,AI
   - RULE-SET,Claude / Domain,AI
   - RULE-SET,Copilot / Domain,AI
@@ -329,34 +382,53 @@ rules:
   - RULE-SET,Grok / Domain,AI
   - RULE-SET,Meta AI / Domain,Meta AI
   - RULE-SET,Perplexity / Domain,Perplexity
-  - RULE-SET,Microsoft / Domain,Microsoft
+  - RULE-SET,GitHub / Domain,GitHub
+  - RULE-SET,Reddit / Domain,Reddit
+  - RULE-SET,Telegram / Domain,Telegram
+  - RULE-SET,Telegram / IP,Telegram,no-resolve
+  - RULE-SET,Twitter / Domain,Twitter(X)
+  - RULE-SET,WhatsApp / Domain,WhatsApp
+  - RULE-SET,Facebook / Domain,Facebook
+  - RULE-SET,Amazon / Domain,Amazon
   - RULE-SET,Apple / Domain,Apple
   - RULE-SET,Apple-CN / Domain,Apple  
+  - RULE-SET,Microsoft / Domain,Microsoft
   - RULE-SET,OKX / Domain,Crypto
   - RULE-SET,Bybit / Domain,Crypto
   - RULE-SET,Binance / Domain,Crypto
+  - RULE-SET,Youtube / Domain,YouTube
+  - RULE-SET,Emby / Domain,Emby
+  - RULE-SET,Iptv / Domain,Iptv
+  - RULE-SET,cathy_surge / Domain,Iptv
+  - RULE-SET,iptv_surge / Domain,Iptv
+  - RULE-SET,iptv_list / Domain,Iptv
+  - RULE-SET,taiwan_list / Domain,Iptv
+  - RULE-SET,cathy_mihomo_domain / Domain,Iptv
+  - RULE-SET,cathy_mihomo_ipcidr / IP,Iptv,no-resolve
+  - RULE-SET,iptv_mihomo_domain / Domain,Iptv
+  - RULE-SET,iptv_mihomo_ipcidr / IP,Iptv,no-resolve
   - RULE-SET,TikTok / Domain,Stream Media
   - RULE-SET,Netflix / Domain,Stream Media
   - RULE-SET,Netflix / IP,Stream Media,no-resolve
   - RULE-SET,Disney / Domain,Stream Media
   - RULE-SET,Amazon / Domain,Stream Media
   - RULE-SET,HBO / Domain,Stream Media
-  - RULE-SET,Crunchyroll / Domain,Stream Media
-  - RULE-SET,Popcorn / Domain,Stream Media  
+  - RULE-SET,Crunchyroll / Domain,Stream Media 
   - RULE-SET,Spotify / Domain,Stream Media
-  - RULE-SET,Emby / Domain,Stream Media
-  - RULE-SET,Steam / Domain,Games
-  - RULE-SET,Epic / Domain,Games
-  - RULE-SET,EA / Domain,Games
-  - RULE-SET,Blizzard / Domain,Games
-  - RULE-SET,UBI / Domain,Games
-  - RULE-SET,PlayStation / Domain,Games
-  - RULE-SET,Nintend / Domain,Games
+  - RULE-SET,Steam / Domain,Steam
+  - RULE-SET,Epic / Domain,Game
+  - RULE-SET,EA / Domain,Game
+  - RULE-SET,Blizzard / Domain,Game
+  - RULE-SET,UBI / Domain,Game
+  - RULE-SET,PlayStation / Domain,Game
+  - RULE-SET,Nintend / Domain,Game
+  - RULE-SET,Google / Domain,Google
+  - RULE-SET,Google / IP,Google,no-resolve
   - RULE-SET,Nvidia / Domain,Nvidia
-  - RULE-SET,Reddit / Domain,Reddit  
   - RULE-SET,Proxy / Domain,国外
   - RULE-SET,Globe / Domain,国外  
   - RULE-SET,Direct / Domain,国内
+  - RULE-SET,Lan / Domain,国内
   - RULE-SET,China / Domain,国内
   - RULE-SET,China / IP,国内,no-resolve
   - RULE-SET,Private / Domain,国内
@@ -392,7 +464,6 @@ TEST / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/c
   Disney / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/disney.mrs"}
   HBO / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/hbo.mrs"}
   Spotify / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/spotify.mrs"}
-  Emby / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/Clash/refs/heads/main/list/RM.list"}
   Steam / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/steam.mrs"}
   Epic / Domain: {<<: *class, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Epic/Epic.list"}
   EA / Domain: {<<: *class, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/EA/EA.list"}
@@ -410,15 +481,26 @@ TEST / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/c
   Grok / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Grok.list"}
   Popcorn / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Popcorn.list"}
   Direct / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Direct.list"}
+  Lan / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/All-Client-proxy/refs/heads/Clash-Meta%EF%BC%88Mihomo%EF%BC%89/Rule/Lan.list"}
   Private / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
   China / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/cn.mrs"}
   China / IP: {<<: *ip, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geoip/cn.mrs"}
-#  Twitter / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/x.mrs"}
-#  WhatsApp / Domain: {<<: *class, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Whatsapp/Whatsapp.list"}
-#  Facebook / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/facebook.mrs"}
-#  Telegram / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs"}  
-#  Telegram / IP: {<<: *ip, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs"}
-#  Youtube / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs"}  
-#  Google / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs"}  
-#  Google / IP: {<<: *ip, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs"}
+  Twitter / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/x.mrs"}
+  WhatsApp / Domain: {<<: *class, url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/refs/heads/master/rule/Clash/Whatsapp/Whatsapp.list"}
+  Facebook / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/facebook.mrs"}
+  Telegram / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/telegram.mrs"}  
+  Telegram / IP: {<<: *ip, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geoip/telegram.mrs"}
+  Youtube / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs"}  
+  Emby / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/All-Client-proxy/refs/heads/Clash-Meta%EF%BC%88Mihomo%EF%BC%89/Rule/Emby.list"}
+  Iptv / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/All-Client-proxy/refs/heads/Clash-Meta%EF%BC%88Mihomo%EF%BC%89/Rule/Iptv.list"}
+  cathy_surge / Domain: {<<: *class, url: "https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_surge.list"}
+  iptv_surge / Domain: {<<: *class, url: "https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_surge.list"}
+  iptv_list / Domain: {<<: *class, url: "https://raw.githubusercontent.com/judy-gotv/openclash/main/iptv.list"}
+  taiwan_list / Domain: {<<: *class, url: "https://raw.githubusercontent.com/judy-gotv/openclash/main/Taiwan.list"}
+  cathy_mihomo_domain / Domain: {<<: *domain, url: "https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_mihomo_domain.mrs"}
+  cathy_mihomo_ipcidr / IP: {<<: *ip, url: "https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_mihomo_ipcidr.mrs"}
+  iptv_mihomo_domain / Domain: {<<: *domain, url: "https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_mihomo_domain.mrs"}
+  iptv_mihomo_ipcidr / IP: {<<: *ip, url: "https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_mihomo_ipcidr.mrs"}
+  Google / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs"}  
+  Google / IP: {<<: *ip, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs"}
 #  GateFireWall / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/gfw.mrs"}
