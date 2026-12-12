@@ -8,7 +8,7 @@
 
 proxy-providers:
 
-  Bitz:
+  West:
     url: ""
     type: http
     interval: 86400
@@ -18,7 +18,7 @@ proxy-providers:
       interval: 300
     proxy: 直连 
     
-  West:
+  E-IX:
     url: ""
     type: http
     interval: 86400
@@ -136,6 +136,7 @@ proxy-groups:
   - {name: Facebook, <<: *default}
   - {name: YouTube, <<: *default}
   - {name: Emby, <<: *default}
+  - {name: Iptv, <<: *default}
   - {name: TikTok, <<: *default}
   - {name: Disney, <<: *default}
   - {name: Netflix, <<: *default}
@@ -365,6 +366,15 @@ rules:
   - RULE-SET,Binance / Domain,Crypto
   - RULE-SET,Youtube / Domain,YouTube
   - RULE-SET,Emby / Domain,Emby
+  - RULE-SET,Iptv / Domain,Iptv
+  - RULE-SET,cathy_surge / Domain,Iptv
+  - RULE-SET,iptv_surge / Domain,Iptv
+  - RULE-SET,iptv_list / Domain,Iptv
+  - RULE-SET,taiwan_list / Domain,Iptv
+  - RULE-SET,cathy_mihomo_domain / Domain,Iptv
+  - RULE-SET,cathy_mihomo_ipcidr / IP,Iptv,no-resolve
+  - RULE-SET,iptv_mihomo_domain / Domain,Iptv
+  - RULE-SET,iptv_mihomo_ipcidr / IP,Iptv,no-resolve
   - RULE-SET,TikTok / Domain,TikTok
   - RULE-SET,Netflix / Domain,Netflix
   - RULE-SET,Netflix / IP,Netflix,no-resolve
@@ -443,7 +453,16 @@ rule-providers:
   Reddit / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/reddit.mrs"}
 
   Youtube / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/youtube.mrs"}  
-  Emby / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/Clash/refs/heads/main/list/Emby.list"}
+  Emby / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/All-Client-proxy/refs/heads/Clash-Meta%EF%BC%88Mihomo%EF%BC%89/Rule/Emby.list"}
+  Iptv / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/All-Client-proxy/refs/heads/Clash-Meta%EF%BC%88Mihomo%EF%BC%89/Rule/Iptv.list"}
+  cathy_surge / Domain: {<<: *class, url: "https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_surge.list"}
+  iptv_surge / Domain: {<<: *class, url: "https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_surge.list"}
+  iptv_list / Domain: {<<: *class, url: "https://raw.githubusercontent.com/judy-gotv/openclash/main/iptv.list"}
+  taiwan_list / Domain: {<<: *class, url: "https://raw.githubusercontent.com/judy-gotv/openclash/main/Taiwan.list"}
+  cathy_mihomo_domain / Domain: {<<: *domain, url: "https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_mihomo_domain.mrs"}
+  cathy_mihomo_ipcidr / IP: {<<: *ip, url: "https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_mihomo_ipcidr.mrs"}
+  iptv_mihomo_domain / Domain: {<<: *domain, url: "https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_mihomo_domain.mrs"}
+  iptv_mihomo_ipcidr / IP: {<<: *ip, url: "https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_mihomo_ipcidr.mrs"}
   Google / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/google.mrs"}  
   Google / IP: {<<: *ip, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geoip/google.mrs"}
 # GateFireWall / Domain: {<<: *domain, url: "https://gh-proxy.com/github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/gfw.mrs"}
