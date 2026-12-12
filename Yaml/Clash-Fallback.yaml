@@ -60,16 +60,8 @@ external-ui-name: zashboard
 external-ui-url: https://github.moeyy.xyz/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip
 secret: "123456"
 hosts:
-    21fce721d013.eixcloud.com: tbuxf7suujaz5o.n20a4.dirvt.com
-    ef7f5a00b507.eixcloud.com: tbuxf7suujaz5o.a6mp5.dirvt.com
-    953faac70f55.eixcloud.com: tbuxf7suujaz5o.ksj42.dirvt.com
-    f39cf8edfc14.eixcloud.com: tbuxf7suujaz5o.zt2wy.dirvt.com
-    9487192a2a0a.eixcloud.com: tbuxf7suujaz5o.s731s.dirvt.com
-    tbuxf7suujaz5o.s731s.dirvt.com: 14.23.28.70
-    tbuxf7suujaz5o.a6mp5.dirvt.com: 14.23.28.70
-    tbuxf7suujaz5o.zt2wy.dirvt.com: 103.20.249.71
-    tbuxf7suujaz5o.ksj42.dirvt.com: 103.20.249.71
-    tbuxf7suujaz5o.n20a4.dirvt.com: 14.23.28.70
+    21
+
 # ========================
 # DNS 设置
 # ========================
@@ -85,8 +77,8 @@ dns:
     - 223.5.5.5
     - 114.114.114.114
   proxy-server-nameserver:
-    - https://zone.rlose.com:39933/api-query/tbuxf7suujaz5o
-    - https://radar.rlose.com/api-query/tbuxf7suujaz5o
+    - https://
+    - https://
   fake-ip-filter:
     - +.lan
     - +.local
