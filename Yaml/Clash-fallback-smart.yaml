@@ -76,8 +76,8 @@ dns:
     - +.lan
     - +.local
     - geosite:cn
-# Bitz    
-    - +.startbitz.net
+# E-IX    
+    - +.e-ix.cloud
 # West 
     - +.wd-gold.com
 # Dog 
@@ -187,7 +187,7 @@ proxy-groups:
   - name: 香港-智选
     type: smart
     include-all: true
-    policy-priority: "Bitz:1.2;West:0.8"
+    policy-priority: "West:1.2;E-IX:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
@@ -208,7 +208,7 @@ proxy-groups:
   - name: 台湾-智选
     type: smart
     include-all: true
-    policy-priority: "Dog:1.2;Bitz:0.8"
+    policy-priority: "West:1.2;E-IX:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
@@ -229,7 +229,7 @@ proxy-groups:
   - name: 日本-智选
     type: smart
     include-all: true
-    policy-priority: "Bitz:1.2;West:0.8"
+    policy-priority: "E-IX:1.2;West:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
@@ -250,7 +250,7 @@ proxy-groups:
   - name: 新加坡-智选
     type: smart
     include-all: true
-    policy-priority: "Dog:1.2;Bitz:0.8"
+    policy-priority: "Dog:1.2;E-IX:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
@@ -271,7 +271,7 @@ proxy-groups:
   - name: 韩国-智选
     type: smart
     include-all: true
-    policy-priority: "West:1.2;Dog:0.8"
+    policy-priority: "E-IX:1.2;Dog:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
@@ -292,7 +292,7 @@ proxy-groups:
   - name: 美国-智选
     type: smart
     include-all: true
-    policy-priority: "Bitz:1.2;West:0.8"
+    policy-priority: "E-IX:1.2;West:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
@@ -313,7 +313,7 @@ proxy-groups:
   - name: 英国-智选
     type: smart
     include-all: true
-    policy-priority: "Bitz:1.2;Dog:0.8"
+    policy-priority: "E-IX:1.2;Dog:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
@@ -334,7 +334,7 @@ proxy-groups:
   - name: 其他-智选
     type: smart
     include-all: true
-    policy-priority: "Bitz:1.2;West:0.8"
+    policy-priority: "Dog:1.2;West:0.8"
     uselightgbm: true
     collectdata: true
     interval: 300
