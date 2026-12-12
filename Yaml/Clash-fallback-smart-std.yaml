@@ -6,7 +6,7 @@
 
 proxy-providers:
 
-  机场名称:
+  世界巡回:
     url: ""  
     type: http
     interval: 86400
@@ -479,7 +479,6 @@ TEST / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/c
   Reddit / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/reddit.mrs"}
   Groq / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/groq.mrs"}
   Grok / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Grok.list"}
-  Popcorn / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Popcorn.list"}
   Direct / Domain: {<<: *class, url: "https://raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Direct.list"}
   Lan / Domain: {<<: *class, url: "https://raw.githubusercontent.com/BOCz08/All-Client-proxy/refs/heads/Clash-Meta%EF%BC%88Mihomo%EF%BC%89/Rule/Lan.list"}
   Private / Domain: {<<: *domain, url: "https://github.com/metacubex/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
