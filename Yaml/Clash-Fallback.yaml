@@ -95,7 +95,7 @@ dns:
     - +.wd-gold.com
 # E-IX
     - +.e-ix.cloud
-# E-IX
+# Dog
     - +.ssrdog.com
 
 ipv6: false
