@@ -1,11 +1,1 @@
-#!name= IPTV and Emby Rules
 
-[Rule]
-RULE-SET,https://raw.githubusercontent.com/liandu2024/clash/refs/heads/main/list/Direct.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/BOCz08/Clash/refs/heads/main/list/Lan.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/BOCz08/Clash/refs/heads/main/list/Livetv.list,iptv
-RULE-SET,https://raw.githubusercontent.com/marcuccilli/Cathy/refs/heads/main/cathy_surge.list,iptv
-RULE-SET,https://raw.githubusercontent.com/marcuccilli/gary/refs/heads/main/iptv_surge.list,iptv
-RULE-SET,https://raw.githubusercontent.com/judy-gotv/openclash/main/iptv.list,iptv
-RULE-SET,https://raw.githubusercontent.com/judy-gotv/openclash/main/Taiwan.list,iptv
-RULE-SET,https://raw.githubusercontent.com/BOCz08/Clash/refs/heads/main/list/Emby.list,Emby
