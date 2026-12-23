@@ -42,9 +42,3 @@
   - DOMAIN,freqsyndlin.redbull.com,Gooodies-Proxy
   - DOMAIN,cbsn-us.cbsnstream.cbsnews.com,Gooodies-Proxy
   - DOMAIN,live-hls-web-aje-gcp.thehlive.com,Gooodies-Proxy
-  - DOMAIN-SUFFIX,cctv.cn,DIRECT
-  - DOMAIN-SUFFIX,cctv.com,DIRECT
-  - DOMAIN-SUFFIX,cntv.cn,DIRECT
-  - DOMAIN-SUFFIX,cntv.com,DIRECT
-  - DOMAIN-SUFFIX,citvc.com,DIRECT
-  - DOMAIN-SUFFIX,yangshipin.cn,DIRECT
